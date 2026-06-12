@@ -1,0 +1,96 @@
+---
+title: .devver.yaml Reference
+description: Complete reference for the project configuration file.
+icon: FileCode
+---
+
+`.devver.yaml` is the project-level config file used by `devver deploy`. It must be committed to your repository.
+
+Generate it automatically with:
+
+```bash
+devver config init
+```
+
+## Full example
+
+```yaml
+services:
+  web:
+    build: .
+    port: 3000
+  api:
+    build: ./api
+    port: 8080
+
+env:
+  NODE_ENV: production
+  LOG_LEVEL: info
+
+database:
+  enabled: true
+  type: mongo
+```
+
+## `services`
+
+Defines the services that make up your application. Each key is a service name.
+
+```yaml
+services:
+  <name>:
+    build: <path>   # Path to the Dockerfile or build context (default: .)
+    port: <number>  # Port the service listens on
+```
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `build` | string | ✗ | Build context path relative to the repo root |
+| `port` | number | ✗ | Port exposed by the container |
+
+## `env`
+
+Static environment variables to inject into every deployment. For sensitive values, use [`devver secret`](/docs/commands/secret) instead.
+
+```yaml
+env:
+  NODE_ENV: production
+  PORT: "3000"
+```
+
+<Callout type="warn">
+  Do not store secrets in `.devver.yaml`. Use `devver secret set` for sensitive values — they are encrypted at rest and never committed to git.
+</Callout>
+
+## `database`
+
+Configures database linking at deploy time.
+
+```yaml
+database:
+  enabled: true
+  type: mongo
+```
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `enabled` | boolean | ✓ | Whether to prompt for a database during deployment |
+| `type` | string | ✓ | Database type. Currently only `mongo` is supported |
+
+When `enabled: true`, `devver deploy` interactively asks you to select an existing database or create a new one. The connection string is injected automatically as `MONGO_URL`.
+
+## Minimal example
+
+```yaml
+services:
+  web:
+    port: 3000
+```
+
+## Related
+
+<Cards>
+  <Card title="devver config" href="/docs/configuration/index" />
+  <Card title="devver deploy" href="/docs/commands/deploy" />
+  <Card title="devver secret" href="/docs/commands/secret" />
+</Cards>

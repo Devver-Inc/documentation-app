@@ -1,0 +1,74 @@
+---
+title: devver project
+description: Manage projects and linked repositories.
+icon: FolderGit2
+---
+
+```bash
+devver project <subcommand>
+```
+
+## Subcommands
+
+### `status`
+
+Shows the currently selected project.
+
+```bash
+devver project status
+```
+
+### `list`
+
+Lists all projects in the current organisation and lets you switch the active project interactively.
+
+```bash
+devver project list
+```
+
+### `info <id>`
+
+Displays details for a specific project by ID.
+
+```bash
+devver project info <id>
+```
+
+| Argument | Type | Required | Description |
+| --- | --- | --- | --- |
+| `id` | string | ✓ | Project ID |
+
+### `link <url>`
+
+Links an external git repository to a Devver project. Use `--name` to create a new project, or `--id` to update an existing one.
+
+```bash
+devver project link <url> --name <project-name>
+devver project link <url> --id <project-id>
+```
+
+| Argument / Flag | Type | Required | Description |
+| --- | --- | --- | --- |
+| `url` | string | ✓ | Repository URL (e.g. `https://github.com/org/repo`) |
+| `--name, -n` | string | ✗ | Create a new project with this name |
+| `--id, -i` | string | ✗ | Update the repository of an existing project |
+
+<Callout type="warn">
+  `--name` and `--id` are mutually exclusive. You must provide exactly one of them.
+</Callout>
+
+## Examples
+
+```bash
+# Create a new project linked to a GitHub repo
+devver project link https://github.com/acme/api --name acme-api
+
+# Update the linked repo of an existing project
+devver project link https://github.com/acme/api-v2 --id proj_abc123
+
+# Show the currently active project
+devver project status
+
+# Switch projects
+devver project list
+```

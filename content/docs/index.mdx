@@ -1,31 +1,36 @@
 ---
-title: Hello World
-description: Your favourite docs framework.
+title: Introduction
+description: Devver CLI — deploy and manage your projects from the terminal.
 icon: Rocket
 ---
 
-Hey there! Fumadocs is the docs framework that also works on Tanstack Start!
+**Devver** is a developer platform that lets you deploy applications directly from your terminal. The Devver CLI (`devver`) wraps your entire workflow — authentication, project linking, secrets management, and deployment — into a single tool.
 
-## Heading
-
-Hello World!
+## What you can do
 
 <Cards>
-  <Card title="Learn more about Tanstack Start" href="https://tanstack.com/start" />
-  <Card title="Learn more about Fumadocs" href="https://fumadocs.dev" />
+  <Card title="Deploy" description="Push your current commit to production in one command." href="/docs/commands/deploy" />
+  <Card title="Manage projects" description="Link repos, list projects, and switch contexts." href="/docs/commands/project" />
+  <Card title="Manage secrets" description="Set, list, and delete environment secrets." href="/docs/commands/secret" />
+  <Card title="Organisations" description="Switch between Devver organisations." href="/docs/commands/org" />
 </Cards>
 
-### CodeBlock
+## Architecture overview
 
-```ts
-console.log('Hello World');
+```
+devver
+├── auth        — authenticate to your Devver server
+├── config      — manage CLI & project configuration
+├── deploy      — create a deployment for the current commit
+├── project     — manage projects and linked repositories
+├── secret      — manage environment secrets
+├── org         — manage organisations
+└── repos       — manage repositories
 ```
 
-#### Table
+## Next steps
 
-| Head                            | Description                         |
-| ------------------------------- | ----------------------------------- |
-| `hello`                         | Hello World                         |
-| very **important**              | Hey                                 |
-| _Surprisingly_                  | Fumadocs                            |
-| very long text that looks weird | hello world hello world hello world |
+<Cards>
+  <Card title="Installation" href="/docs/installation" />
+  <Card title="Quick start" href="/docs/quickstart" />
+</Cards>

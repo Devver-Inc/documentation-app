@@ -1,0 +1,71 @@
+---
+title: Quick Start
+description: Go from zero to your first deployment in under 5 minutes.
+icon: Zap
+---
+
+## 1. Install the CLI
+
+```bash
+npm install -g @devver/cli
+```
+
+## 2. Log in
+
+```bash
+devver auth login
+```
+
+This opens your browser for authentication. Once complete, your session is stored locally.
+
+## 3. Initialise your project config
+
+Inside your project directory:
+
+```bash
+devver config init
+```
+
+Devver auto-detects your framework and creates a `.devver.yaml` file.
+
+```yaml
+# Example generated .devver.yaml
+services:
+  web:
+    build: .
+    port: 3000
+```
+
+Commit this file to your repository:
+
+```bash
+git add .devver.yaml
+git commit -m "chore: add devver config"
+```
+
+## 4. Link a repository
+
+```bash
+devver project link https://github.com/your-org/your-repo --name my-project
+```
+
+## 5. Deploy
+
+```bash
+devver deploy
+```
+
+The CLI will:
+1. Validate your config and git state
+2. Confirm the deployment with you
+3. Push your branch and create a deployment on Devver
+
+---
+
+## What's next?
+
+<Cards>
+  <Card title="Authentication" href="/docs/authentication" />
+  <Card title="devver deploy" href="/docs/commands/deploy" />
+  <Card title=".devver.yaml reference" href="/docs/configuration/devver-yaml" />
+</Cards>

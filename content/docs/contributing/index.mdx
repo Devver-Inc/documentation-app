@@ -1,0 +1,102 @@
+---
+title: Contributing
+description: Set up a local development environment and submit changes to the Devver CLI.
+icon: GitPullRequest
+---
+
+## Prerequisites
+
+- [Bun](https://bun.sh) ≥ 1.0
+- Node.js ≥ 18 (for tooling)
+- Git
+
+## Local setup
+
+```bash
+git clone https://github.com/Devver-Inc/cli.git
+cd cli
+bun install
+```
+
+Run in development mode (hot reload):
+
+```bash
+bun dev
+```
+
+Build a local binary for manual testing:
+
+```bash
+bun build ./src/index.tsx --compile --outfile devver-cli-test
+./devver-cli-test --version
+```
+
+## Project structure
+
+```
+cli/
+├── src/
+│   ├── cmd/          — command implementations (one file per command)
+│   ├── api/          — API client
+│   ├── auth/         — authentication logic
+│   ├── config/       — config reader/writer
+│   ├── global/       — shared state
+│   ├── scripts/      — helper scripts
+│   ├── util/         — utility functions
+│   ├── error.ts      — error formatting
+│   ├── index.tsx     — CLI entry point (yargs setup)
+│   ├── storage.ts    — local storage abstraction
+│   └── ui.ts         — shared TUI components
+└── .github/
+    └── workflows/    — CI/CD pipelines
+```
+
+## Adding a new command
+
+1. Create `src/cmd/<command>.ts` and export a yargs `CommandModule`.
+2. Import and register it in `src/index.tsx`.
+3. Add a documentation page in `content/docs/commands/<command>.mdx`.
+
+## Conventional Commits
+
+This project uses [Conventional Commits](https://www.conventionalcommits.org). Your commit message must follow this format:
+
+```
+<type>(<scope>): <description>
+```
+
+Supported types:
+
+| Type | When to use |
+| --- | --- |
+| `feat` | New feature |
+| `fix` | Bug fix |
+| `refactor` | Code change with no behaviour impact |
+| `docs` | Documentation only |
+| `perf` | Performance improvement |
+| `style` | Formatting, no logic change |
+| `test` | Adding or fixing tests |
+| `chore` | Build process, dependency updates |
+| `ci` | CI configuration |
+
+Breaking changes:
+
+```bash
+feat(core)!: rename config file
+# or
+feat(core): new auth flow
+
+BREAKING CHANGE: the old token format is no longer accepted
+```
+
+## Pull requests
+
+- Target the `main` branch.
+- Keep PRs focused — one feature or fix per PR.
+- All commits must pass the conventional commit linter.
+
+## Related
+
+<Cards>
+  <Card title="Release process" href="/docs/contributing/release-process" />
+</Cards>

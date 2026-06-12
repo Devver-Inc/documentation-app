@@ -1,0 +1,37 @@
+---
+title: devver repos
+description: List and manage repositories linked to your project.
+icon: GitFork
+---
+
+```bash
+devver repos <subcommand>
+```
+
+## Subcommands
+
+### `list`
+
+Lists all repositories for the current project. Repositories already linked to the working directory are marked as such. You can also create a new repository from this prompt.
+
+```bash
+devver repos list
+```
+
+Interactive flow:
+
+```
+? Select a repository
+  › my-api              (linked)
+    my-frontend
+    Create new repository…
+```
+
+Selecting **Create new repository** prompts for a name and registers the new repository on Devver, then links it to your current working directory.
+
+## Related
+
+<Cards>
+  <Card title="devver project" href="/docs/commands/project" />
+  <Card title="devver deploy" href="/docs/commands/deploy" />
+</Cards>

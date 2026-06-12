@@ -1,0 +1,60 @@
+---
+title: Release Process
+description: How releases are created, versioned, and distributed.
+icon: Tag
+---
+
+Releases are fully automated via GitHub Actions. You do not need to manually bump version numbers or tag commits.
+
+## Automated flow
+
+1. Commits merged to `main` are analysed by [release-please](https://github.com/googleapis/release-please).
+2. `release-please` opens (or updates) a Release PR that bumps the version in `package.json` and updates `CHANGELOG.md`.
+3. When the Release PR is merged, a GitHub release is created automatically.
+4. The release workflow compiles binaries for all platforms and:
+   - Attaches them to the GitHub release.
+   - Publishes the package to npm.
+   - Updates the Homebrew tap formula (if configured).
+
+## Version bumping rules
+
+Versions follow [Semantic Versioning](https://semver.org):
+
+| Commit type | Version bump |
+| --- | --- |
+| `fix`, `perf`, `refactor` | Patch (`0.0.x`) |
+| `feat` | Minor (`0.x.0`) |
+| Any type with `!` or `BREAKING CHANGE` footer | Major (`x.0.0`) |
+
+## Binary targets
+
+Each release produces binaries for:
+
+| Platform | Architecture |
+| --- | --- |
+| macOS | Apple Silicon (`arm64`) |
+| macOS | Intel (`x64`) |
+| Linux | x86_64 |
+| Linux | ARM64 |
+| Windows | x86_64 |
+
+## Required GitHub secrets
+
+| Secret | Purpose |
+| --- | --- |
+| `NPM_TOKEN` | Automation token from npmjs.com for publishing |
+
+## Manual emergency release
+
+If automation is unavailable:
+
+```bash
+npm version patch   # or minor / major
+git commit -m "chore(release): v$(node -p 'require(\"./package.json\").version')"
+git tag "v$(node -p 'require(\"./package.json\").version')"
+git push origin main --tags
+```
+
+## Homebrew tap
+
+To enable automatic Homebrew updates, create a `homebrew-tap` repository under your GitHub organisation. The release workflow will push updated formula files to it automatically.

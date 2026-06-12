@@ -1,0 +1,41 @@
+---
+title: devver org
+description: Switch between Devver organisations.
+icon: Building2
+---
+
+```bash
+devver org <subcommand>
+```
+
+## Subcommands
+
+### `list`
+
+Lists all organisations your account belongs to and lets you switch the active one interactively.
+
+```bash
+devver org list
+```
+
+After selecting an organisation, the CLI refreshes your access token to be scoped to the new org. All subsequent commands (projects, secrets, deployments) will operate in the context of the selected organisation.
+
+## Example
+
+```
+? Select an organisation
+  › Devver-Inc  ← (current)
+    acme-corp
+    my-personal-org
+```
+
+<Callout type="info">
+  Switching organisations automatically refreshes your access token. You do not need to run `devver auth login` again.
+</Callout>
+
+## Related
+
+<Cards>
+  <Card title="Authentication" href="/docs/authentication" />
+  <Card title="devver project" href="/docs/commands/project" />
+</Cards>

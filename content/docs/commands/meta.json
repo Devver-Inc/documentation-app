@@ -1,0 +1,4 @@
+{
+  "title": "Commands",
+  "pages": ["deploy", "project", "secret", "org", "repos"]
+}
